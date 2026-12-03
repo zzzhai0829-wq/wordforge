@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Wordforge — Forge Compound Words</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div id="brand">🔥 WORDFORGE</div>
+    <div id="hud-stats">
+      <div class="stat"><span class="stat-label">SCORE</span><span id="score" class="stat-value">0</span></div>
+      <div class="stat"><span class="stat-label">BEST</span><span id="best" class="stat-value">0</span></div>
+      <div class="stat"><span class="stat-label">ROUND</span><span id="round" class="stat-value">1 / 3</span></div>
+      <div class="stat"><span class="stat-label">STREAK</span><span id="streak" class="stat-value">×0</span></div>
+      <div class="stat"><span class="stat-label">TIME</span><span id="timer" class="stat-value">1:15</span></div>
+    </div>
+    <button id="mute" type="button" title="Mute (M)">🔊</button>
+  </header>
+
+  <div id="heat-wrap">
+    <span id="heat-label">FURNACE · WARM</span>
+    <div id="heat-bar"><div id="heat-fill"></div></div>
+    <span id="heat-value">50°</span>
+  </div>
+
+  <main id="play">
+    <section id="clue-card">
+      <div id="clue-kicker">ROUND 1 · KINDLING — WORD 1 OF 3</div>
+      <p id="clue">A tall garden bloom with a big golden face that tracks the daylight.</p>
+      <div id="clue-hint">Forge the compound word this describes — two words joined as one.</div>
+    </section>
+
+    <section id="anvil-wrap">
+      <div id="anvil-label">⚒ THE ANVIL</div>
+      <div id="slots"></div>
+      <div id="parts-hint"></div>
+    </section>
+
+    <section id="rack-wrap">
+      <div id="rack-label">LETTER RACK — CLICK TILES OR TYPE LETTERS</div>
+      <div id="rack"></div>
+    </section>
+
+    <div id="controls">
+      <button id="forge-btn" type="button">⚒ FORGE IT! <span class="key">Enter</span></button>
+      <button id="clear-btn" type="button">Clear</button>
+      <button id="shuffle-btn" type="button">Shuffle rack</button>
+    </div>
+    <p id="message" role="status"></p>
+  </main>
+
+  <div id="celebration" hidden>
+    <div id="celebration-inner">
+      <div id="celebration-title">⚒ FORGED!</div>
+      <div id="celebration-word">SUNFLOWER</div>
+      <div id="celebration-parts">SUN + FLOWER</div>
+      <div id="celebration-points">+320 pts</div>
+    </div>
+  </div>
+
+  <div id="screen-howto" class="overlay">
+    <div class="panel">
+      <h1>🔥 WORDFORGE</h1>
+      <p class="tagline">Forge compound words on the anvil.</p>
+      <div class="twist">
+        <strong>The twist:</strong> every word is <strong>TWO words in one</strong>.
+        Read the clue, split its meaning in two, and hammer both halves
+        into a single word: <strong>SUN + FLOWER = SUNFLOWER</strong>.
+      </div>
+      <ol class="howto-list">
+        <li><strong>Read the clue</strong> — it describes a compound word, never naming its parts.</li>
+        <li><strong>Click the letter tiles</strong> (or type the letters) to lay the word out on the anvil.</li>
+        <li><strong>Press FORGE IT!</strong> — a true word heats the furnace and scores; a wrong one cools it and costs 5 seconds.</li>
+      </ol>
+      <div class="howto-rules">
+        <span>🔥 Hotter furnace = more points</span>
+        <span>⚡ 3 rounds: Kindling → Embers → Masterwork</span>
+        <span>⏱ Beat the clock in each round</span>
+      </div>
+      <div class="howto-controls">
+        <strong>Controls:</strong> mouse click tiles · type letters to place ·
+        <kbd>Backspace</kbd> take back · <kbd>Enter</kbd> forge ·
+        <kbd>P</kbd> pause · <kbd>M</kbd> mute
+      </div>
+      <button id="start-btn" type="button" class="big-btn">⚒ START FORGING</button>
+    </div>
+  </div>
+
+  <div id="screen-round" class="overlay" hidden>
+    <div class="panel">
+      <h2 id="round-title">Round 1 complete!</h2>
+      <p id="round-line" class="summary-line"></p>
+      <div id="round-stats" class="summary-stats"></div>
+      <button id="next-btn" type="button" class="big-btn">NEXT ROUND →</button>
+    </div>
+  </div>
+
+  <div id="screen-over" class="overlay" hidden>
+    <div class="panel">
+      <h2 id="over-title">The forge cools…</h2>
+      <p id="over-grade" class="grade"></p>
+      <p id="over-line" class="summary-line"></p>
+      <div id="over-stats" class="summary-stats"></div>
+      <button id="again-btn" type="button" class="big-btn">⚒ FORGE AGAIN</button>
+    </div>
+  </div>
+
+  <div id="screen-pause" class="overlay" hidden>
+    <div class="panel">
+      <h2>Paused</h2>
+      <p class="summary-line">The furnace waits. Press <kbd>P</kbd> or click below to carry on.</p>
+      <button id="resume-btn" type="button" class="big-btn">RESUME</button>
+    </div>
+  </div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
